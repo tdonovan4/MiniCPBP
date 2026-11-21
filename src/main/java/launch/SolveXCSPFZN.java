@@ -450,7 +450,15 @@ public class SolveXCSPFZN {
 					if (combo && phase1Props > 0) {
 						Solver.PropaMode mode0 = minicp.getMode();
 						minicp.setMode(Solver.PropaMode.SP);
-						Search phase1 = makeDfs(minicp, phased(decisionsVars, vs -> domWdeg(vs)));
+						Search phase1 = null;
+						try {
+							phase1 = makeDfs(minicp, phased(decisionsVars, vs -> domWdeg(vs)));
+						} catch (InconsistencyException ignored) {
+							// Do we consider this a pre init fail?
+							earlyReturnSummary.run();
+							return;
+						}
+
 						phase1.onSolution(onSol2);
 						long p0 = minicpbp.engine.core.MiniCP.propagations;
 						stats = phase1.solve(limit.or(ss -> minicpbp.engine.core.MiniCP.propagations - p0 >= phase1Props));
