@@ -2259,6 +2259,12 @@ public class XCSP extends ModelFormatFrontend implements XCallbacks2 {
 			return o1.getKey().id.compareTo(o2.getKey().id);
 		}
 	}
+
+	@Override
+	public void buildCtrFalse(String id, XVariables.XVar[] list) {
+		// Constraint with only conflicts, the instance is UNSAT
+		hasFailed = true;
+	}
 	
 	private static boolean competitionOutput = false;
 
