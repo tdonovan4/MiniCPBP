@@ -165,7 +165,9 @@ public class LDSearch extends Search{
 			// System.out.println("LDS: on search tree with max discrepancy = "+cap);
 			ldsPass(cap, statistics, limit);
 			// System.out.println(statistics);
-			if (cap >= discrepancyUB)
+			// a pass with zero truncations explored the complete tree (same rule as the
+			// single-pass mode): higher caps would only repeat it
+			if (cap >= discrepancyUB || LDSbranching.truncations() == 0)
 			    break;
 			// combined search (minicpbp.lds.maxPassBudget=K): stop, not completed, once a pass with
 			// budget >= K has found nothing; the caller then runs its exhaustive phase
