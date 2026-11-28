@@ -245,7 +245,16 @@ public class AllDifferentDCTest extends SolverTest {
         }
     }
 
-
-
-
+    /**
+     * Every variable bound at construction (a sudoku row of clues): the
+     * constructor allocates no scratch space, and updateBelief used to reach
+     * Permanent.dpAllMinors with a null workspace (NPE on sudoku_p89).
+     */
+    @Test
+    public void updateBeliefAllBoundAtConstruction() {
+        Solver cp = solverFactory.get();
+        IntVar[] x = new IntVar[3];
+        for (int i = 0; i < x.length; i++) x[i] = makeIntVar(cp, i, i);
+        new AllDifferentDC(x).updateBelief();
+    }
 }
