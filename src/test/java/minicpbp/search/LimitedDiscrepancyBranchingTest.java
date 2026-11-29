@@ -28,6 +28,7 @@ import org.junit.Test;
 import java.util.function.Supplier;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class LimitedDiscrepancyBranchingTest {
 
@@ -76,5 +77,19 @@ public class LimitedDiscrepancyBranchingTest {
         }
     }
 
+    @Test
+    public void testLdsStopsAfterCompletePass() {
+        // depth-4 binary tree, discrepancy bound 100: passes 1, 2, 4; pass 4 is untruncated,
+        // so the ladder must stop there instead of repeating the full tree at 8, 16, ..., 100
+        StateManager sm = new Trailer();
+        StateInt i = sm.makeStateInt(0);
+        Supplier<Procedure[]> bs = () -> i.value() >= 4 ? BranchingScheme.EMPTY
+                : BranchingScheme.branch(i::increment, i::increment);
+        LDSearch lds = new LDSearch(sm, bs, true, 100);
+        SearchStatistics stats = lds.solve();
+        assertTrue(stats.isCompleted());
+        assertEquals(5 + 11 + 16, stats.numberOfSolutions());
+        assertEquals(14 + 24 + 30, stats.numberOfNodes());
+    }
 
 }

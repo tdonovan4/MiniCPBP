@@ -294,6 +294,8 @@ public class AllDifferentDC extends AbstractConstraint {
             }
         }
         nbVar = freeVars.fillArray(varIndices);
+        if (nbVar == 0)
+            return; // every variable is bound: nothing to count (and, if bound since construction, no scratch space)
         nbVal = freeVals.fillArray(vals);
         /*  upon experimentation, does not appear to speed up the computation
         if (nbVal - 1 > exactPermanentThreshold // && "domain size much smaller than nbVal"
